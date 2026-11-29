@@ -533,6 +533,16 @@ textarea.form__control {
   color: var(--color-error);
 }
 
+.form__status {
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* Vide mais présent (annoncé par les lecteurs d'écran) : il ne prend pas de place */
+.form__status:empty {
+  margin-top: calc(-1 * var(--space-lg));
+}
+
 /* === Témoignage === */
 .testimonial {
   display: flex;
@@ -606,18 +616,39 @@ textarea.form__control {
   border: 0;
 }
 
+/* Mobile : image sur toute la largeur, flèches en dessous */
 .lightbox[open] {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "figure figure"
+    "prev next";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: center;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--space-md);
+}
+
+/* La page ne défile pas derrière la visionneuse */
+html:has(.lightbox[open]) {
+  overflow: hidden;
 }
 
 .lightbox::backdrop {
   background-color: transparent;
 }
 
+.lightbox__nav--prev {
+  grid-area: prev;
+  justify-self: end;
+}
+
+.lightbox__nav--next {
+  grid-area: next;
+  justify-self: start;
+}
+
 .lightbox__figure {
+  grid-area: figure;
   display: grid;
   justify-items: center;
   gap: var(--space-sm);
@@ -625,8 +656,20 @@ textarea.form__control {
 }
 
 .lightbox__image {
-  max-height: 80svh;
+  max-height: min(65svh, 100svh - 12rem); /* garde la place de la légende et des flèches */
   object-fit: contain;
+}
+
+@media (min-width: 48em) {
+  .lightbox[open] {
+    grid-template-areas: "prev figure next";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--space-sm);
+  }
+
+  .lightbox__image {
+    max-height: min(80svh, 100svh - 7.5rem);
+  }
 }
 
 .lightbox__caption {

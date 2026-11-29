@@ -28,8 +28,23 @@ export function initHeroVideo() {
     if (poster) video.poster = poster.currentSrc || poster.src;
 
     video.src = src;
-    // Fondu d'apparition seulement quand la vidéo joue vraiment.
-    video.addEventListener('playing', () => video.classList.add('is-ready'), { once: true });
+    // Bouton pause : obligatoire pour une animation de plus de 5 s (WCAG 2.2.2).
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'hero__video-toggle';
+    const updateLabel = () => {
+      button.textContent = video.paused ? 'Lire la vidéo' : 'Mettre en pause';
+    };
+    button.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+    video.addEventListener('play', updateLabel);
+    video.addEventListener('pause', updateLabel);
+
+    // Fondu d'apparition (et bouton) seulement quand la vidéo joue vraiment.
+    video.addEventListener('playing', () => {
+      video.classList.add('is-ready');
+      updateLabel();
+      media.parentElement.append(button);
+    }, { once: true });
 
     media.prepend(video);
   };

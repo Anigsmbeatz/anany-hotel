@@ -78,6 +78,7 @@ function getErrorMessage(field, form) {
 
   if (field.type === 'date' && value !== '') {
     if (value < todayIso()) return 'Cette date est déjà passée.';
+    if (field.max && value > field.max) return 'Choisissez une date dans les deux prochaines années.';
 
     if (field.matches('[data-date-end]')) {
       const start = form.querySelector('[data-date-start]');
@@ -137,6 +138,29 @@ function getMessageValues(form) {
   return values;
 }
 
+/** Limite le nombre de personnes à la capacité de la chambre choisie (data-max sur l'option). */
+function applyRoomCapacity(form) {
+  const room = form.elements.room;
+  const guests = form.elements.guests;
+  if (!room || !guests) return;
+
+  guests.dataset.defaultMax ??= guests.max;
+  guests.max = room.selectedOptions[0]?.dataset.max ?? guests.dataset.defaultMax;
+}
+
+/** Après envoi : confirme, et offre un lien si WhatsApp ne s'est pas ouvert. */
+function showStatus(form, url) {
+  const status = form.querySelector('[data-form-status]');
+  if (!status) return;
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = 'ouvrez-le ici';
+  status.replaceChildren("Votre demande est prête. Si WhatsApp ne s'est pas ouvert, ", link, '.');
+}
+
 export function initWhatsappForms() {
   document.querySelectorAll('[data-whatsapp-form]').forEach((form) => {
     const template = config.forms[form.dataset.whatsappForm];
@@ -148,9 +172,12 @@ export function initWhatsappForms() {
 
     // Pas de date passée, et le départ suit l'arrivée.
     const today = todayIso();
+    const limit = `${Number(today.slice(0, 4)) + 2}${today.slice(4)}`.replace('-02-29', '-02-28');
     form.querySelectorAll('input[type="date"]').forEach((input) => {
       input.min = today;
+      input.max = limit;
     });
+    applyRoomCapacity(form); // le navigateur peut avoir restauré un choix (retour arrière)
 
     const start = form.querySelector('[data-date-start]');
     const end = form.querySelector('[data-date-end]');
@@ -160,12 +187,16 @@ export function initWhatsappForms() {
       });
     }
 
-    // Une erreur disparaît dès que le champ est corrigé.
-    form.addEventListener('input', (event) => {
-      const field = event.target;
-      if (field.getAttribute('aria-invalid') === 'true' && !getErrorMessage(field, form)) {
-        clearError(field);
-      }
+    // Une erreur disparaît (ou se met à jour) dès qu'une saisie la corrige,
+    // y compris quand c'est un autre champ qui change (chambre, date d'arrivée).
+    form.addEventListener('input', () => {
+      applyRoomCapacity(form);
+      form.querySelector('[data-form-status]')?.replaceChildren(); // l'ancien lien n'est plus à jour
+      form.querySelectorAll('[aria-invalid="true"]').forEach((field) => {
+        const message = getErrorMessage(field, form);
+        if (message) showError(field, message);
+        else clearError(field);
+      });
     });
 
     form.addEventListener('submit', (event) => {
@@ -173,7 +204,9 @@ export function initWhatsappForms() {
       if (!validateForm(form)) return;
 
       const message = fillTemplate(template, getMessageValues(form));
-      window.open(buildWhatsappUrl(message), '_blank', 'noopener');
+      const url = buildWhatsappUrl(message);
+      window.open(url, '_blank', 'noopener');
+      showStatus(form, url);
     });
   });
 }

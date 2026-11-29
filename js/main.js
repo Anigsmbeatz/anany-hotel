@@ -18,3 +18,6 @@ initReveal();
 initGallery();
 initHeroVideo();
 initFooter();
+
+// Tout a démarré : le script de index.html peut garder la classe .js.
+document.documentElement.dataset.ready = '';

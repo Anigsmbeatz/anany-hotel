@@ -9,3 +9,10 @@ desktop.ini
 # Fichiers de travail
 *.psd
 *.log
+
+# Photos originales (lourdes), avant redimensionnement et compression
+_photos-originales/
+
+# Outils locaux (assistants IA) : ne pas publier
+.claude/
+.github/copilot-instructions.md

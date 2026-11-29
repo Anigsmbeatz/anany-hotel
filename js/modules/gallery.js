@@ -45,6 +45,19 @@ export function initGallery() {
     if (event.key === 'ArrowRight') show(currentIndex + 1);
   });
 
+  // Balayage horizontal au doigt (un seul doigt : le zoom à deux doigts reste libre).
+  let touchStart = null;
+  dialog.addEventListener('touchstart', (event) => {
+    touchStart = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  dialog.addEventListener('touchend', (event) => {
+    if (!touchStart) return;
+    const dx = event.changedTouches[0].clientX - touchStart.clientX;
+    const dy = event.changedTouches[0].clientY - touchStart.clientY;
+    touchStart = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(currentIndex + (dx < 0 ? 1 : -1));
+  });
+
   // Un clic sur le fond sombre (le dialog lui-même, pas son contenu) ferme la visionneuse.
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();

@@ -45,6 +45,23 @@
   opacity: 1;
 }
 
+.hero__video-toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--space-md);
+  min-height: 2.75rem;
+  padding-inline: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse);
+  background-color: rgb(28 25 23 / 0.6);
+  border: 1px solid rgb(250 246 240 / 0.5);
+  border-radius: var(--radius-sm);
+}
+
+.hero__video-toggle:focus-visible {
+  outline-color: var(--color-text-inverse);
+}
+
 /* Dégradé sombre : garantit la lisibilité du texte, quelle que soit la photo */
 .hero__media::after {
   content: "";
@@ -52,10 +69,10 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    rgb(28 25 23 / 0.75) 0%,
-    rgb(28 25 23 / 0.35) 45%,
-    rgb(28 25 23 / 0.1) 70%,
-    rgb(28 25 23 / 0.35) 100%
+    rgb(28 25 23 / 0.8) 0%,
+    rgb(28 25 23 / 0.4) 45%,
+    rgb(28 25 23 / 0.15) 75%,
+    rgb(28 25 23 / 0.55) 100%   /* plus sombre en haut : lisibilité du logo et du menu */
   );
 }
 

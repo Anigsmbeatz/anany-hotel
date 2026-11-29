@@ -11,6 +11,7 @@ body {
   font-size: var(--text-base);
   font-weight: var(--weight-regular);
   line-height: var(--leading-normal);
+  font-variant-numeric: lining-nums; /* Cormorant : sinon « 1 » se lit comme un « I » */
   color: var(--color-text-soft);
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;

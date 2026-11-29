@@ -13,7 +13,11 @@ export function initMenu() {
 
   const desktop = window.matchMedia('(min-width: 64em)');
 
+  // Tout ce que le panneau recouvre : désactivé tant qu'il est ouvert (clavier, lecteurs d'écran).
+  const covered = document.querySelectorAll('.skip-link, main, .site-footer, [data-sticky-cta]');
+
   function setOpen(isOpen) {
+    covered.forEach((element) => { element.inert = isOpen; });
     toggle.setAttribute('aria-expanded', String(isOpen));
     menu.classList.toggle('is-open', isOpen);
     header?.classList.toggle('is-menu-open', isOpen);
