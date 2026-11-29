@@ -1,0 +1,90 @@
+/* ==========================================================================
+   TOKENS — toutes les décisions de design du site.
+   C'est le seul fichier à modifier pour changer l'identité visuelle.
+   ========================================================================== */
+
+:root {
+  /* === Couleurs === */
+  --color-bg: #FAF6F0;           /* Ivoire chaud, sable très clair */
+  --color-bg-alt: #F3ECE4;       /* Sable soutenu, sections alternées */
+  --color-bg-dark: #1C1917;      /* Fond sombre : footer */
+
+  --color-text: #1C1917;         /* Brun presque noir, titres */
+  --color-text-soft: #574F49;    /* Brun-gris chaud, paragraphes */
+  --color-text-inverse: #FAF6F0; /* Texte sur fond sombre ou sur photo */
+
+  --color-accent: #9E4224;       /* Terracotta, boutons et détails */
+  --color-accent-hover: #7F3219; /* Terracotta foncé, survol */
+  --color-accent-2: #1D4D4F;     /* Vert lagune, usage rare */
+
+  --color-border: #E4D9CC;       /* Séparateurs discrets (décoratifs) */
+  --color-border-strong: #8C7B6B;/* Bordure des champs : contraste 3,8:1 */
+  --color-error: #9B1C1C;        /* Messages d'erreur de formulaire */
+
+  /* === Typographie : familles === */
+  --font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* === Typographie : tailles (fluides avec clamp à partir de xl) === */
+  --text-xs: 0.75rem;                                    /* 12px - mentions */
+  --text-sm: 0.875rem;                                   /* 14px - étiquettes */
+  --text-base: 1rem;                                     /* 16px - paragraphes */
+  --text-lg: 1.125rem;                                   /* 18px - chapôs */
+  --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);    /* 20 -> 24px (H4) */
+  --text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);         /* 24 -> 32px (H3) */
+  --text-3xl: clamp(1.875rem, 1.5rem + 1.8vw, 2.75rem);  /* 30 -> 44px (H2) */
+  --text-4xl: clamp(2.25rem, 1.7rem + 2.8vw, 3.75rem);   /* 36 -> 60px (H1) */
+  --text-display: clamp(3rem, 2rem + 5vw, 6rem);         /* 48 -> 96px (hero) */
+
+  /* === Typographie : graisses (uniquement celles chargées) === */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* === Typographie : interlignages et approches === */
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.6;
+  --tracking-wide: 0.12em;
+
+  /* === Espacements (échelle fixe) === */
+  --space-3xs: 0.25rem;   /* 4px */
+  --space-2xs: 0.5rem;    /* 8px */
+  --space-xs: 0.75rem;    /* 12px */
+  --space-sm: 1rem;       /* 16px */
+  --space-md: 1.5rem;     /* 24px */
+  --space-lg: 2rem;       /* 32px */
+  --space-xl: 3rem;       /* 48px */
+  --space-2xl: 4rem;      /* 64px */
+  --space-section: clamp(4rem, 2rem + 8vw, 10rem); /* 64 -> 160px */
+
+  /* === Largeurs et mise en page === */
+  --container-max: 75rem;        /* 1200px */
+  --container-narrow: 45rem;     /* 720px */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --measure: 65ch;               /* Longueur de ligne confortable */
+  --header-height: 4.5rem;       /* 72px */
+
+  /* === Bordures et ombres === */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --border-subtle: 1px solid var(--color-border);
+  --shadow-soft: 0 12px 32px -12px rgb(28 25 23 / 0.18);
+
+  /* === Profondeur (z-index) === */
+  --z-sticky-cta: 90;
+  --z-header: 100;
+  --z-modal: 1000;
+
+  /* === Animations === */
+  --duration-fast: 200ms;
+  --duration-slow: 700ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* === Points de rupture (référence) ===
+   Les variables CSS ne fonctionnent pas dans les media queries :
+   on écrit ces valeurs en dur, mais toujours celles-ci.
+   sm : 40em (640px)   md : 48em (768px)
+   lg : 64em (1024px)  xl : 80em (1280px)
+*/

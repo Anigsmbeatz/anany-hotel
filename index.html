@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Anany Hotel — Hôtel balnéaire de luxe à Assinie</title>
+  <meta name="description" content="Anany Hotel, refuge balnéaire haut de gamme entre lagune et océan à Assinie, à 1 h 30 d'Abidjan. Chambres, suites, spa, événements. Réservation sur WhatsApp.">
+
+  <!-- Site de démonstration : empêche Google d'indexer un hôtel fictif.
+       À SUPPRIMER pour le site d'un vrai client. -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Aperçu de lien (WhatsApp, Facebook, LinkedIn).
+       og:image et og:url doivent être des URL complètes : à compléter une fois le site en ligne. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Anany Hotel — Hôtel balnéaire de luxe à Assinie">
+  <meta property="og:description" content="Entre lagune et océan, votre week-end commence ici. Réservez sur WhatsApp.">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta property="og:url" content="">
+
+  <!-- Favicons -->
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <meta name="theme-color" content="#FAF6F0">
+
+  <!-- Polices : connexion anticipée, puis uniquement les graisses utilisées -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;600&display=swap">
+
+  <!-- Styles : du général au particulier -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/utilities.css">
+
+  <!-- Signale tout de suite que le JS fonctionne (évite un flash d'éléments
+       visibles puis masqués). Seule exception à la règle « pas de JS dans le HTML ». -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Script principal : un module est différé automatiquement -->
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header" data-header>
+    <div class="site-header__inner container">
+      <a class="logo" href="#accueil" aria-label="Anany Hotel, retour en haut de page">
+        <span class="logo__name">Anany</span>
+        <span class="logo__tagline">Hotel · Assinie</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" data-menu-toggle>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="visually-hidden" data-menu-label>Ouvrir le menu</span>
+      </button>
+
+      <nav class="site-nav" id="navigation" aria-label="Navigation principale" data-menu>
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#hotel">L'hôtel</a></li>
+          <li><a class="site-nav__link" href="#chambres">Chambres</a></li>
+          <li><a class="site-nav__link" href="#experiences">Expériences</a></li>
+          <li><a class="site-nav__link" href="#evenements">Événements</a></li>
+          <li><a class="site-nav__link" href="#galerie">Galerie</a></li>
+          <li><a class="site-nav__link" href="#acces">Accès</a></li>
+        </ul>
+        <a class="btn btn--primary site-nav__cta" href="#reservation">Réserver</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="accueil" aria-labelledby="hero-title" data-hero>
+      <div class="hero__media" data-hero-media>
+        <picture>
+          <source media="(min-width: 48em)" srcset="assets/images/hero/hero-desktop.webp" width="1920" height="1080">
+          <img class="hero__image" src="assets/images/hero/hero-mobile.webp" width="1080" height="1620"
+               alt="Plage de sable fin d'Assinie au coucher du soleil, entre lagune et océan"
+               fetchpriority="high">
+        </picture>
+      </div>
+
+      <div class="hero__content container">
+        <p class="eyebrow eyebrow--light">Anany Hotel — Assinie</p>
+        <h1 class="hero__title" id="hero-title">Votre week&#8209;end commence ici</h1>
+        <p class="hero__text">À 1 h 30 d'Abidjan, un refuge entre lagune et océan.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="https://wa.me/2250700000000" target="_blank" rel="noopener" data-whatsapp="booking">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/></svg>
+            Réserver sur WhatsApp
+          </a>
+          <a class="btn btn--ghost-light" href="#hotel">Découvrir l'hôtel</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== L'HÔTEL ========== -->
+    <section class="section" id="hotel" aria-labelledby="hotel-title">
+      <div class="container split">
+        <div class="split__text reveal">
+          <p class="eyebrow">L'esprit du lieu</p>
+          <h2 class="section-title" id="hotel-title">Un art de vivre ivoirien, face à la lagune</h2>
+          <p class="lead">Anany signifie « accueil » dans notre imaginaire : celui d'une maison ouverte, où l'on arrive en invité et où l'on repart en ami.</p>
+          <p>Bâti en bois, en terre et en pierre locale, l'hôtel s'étend sur une langue de sable entre la lagune Aby et l'océan Atlantique. Vingt-quatre chambres et suites, une table qui célèbre les produits de la région, et le seul luxe qui compte vraiment ici : le temps.</p>
+          <p>Que vous veniez pour un week-end à deux, en famille ou pour célébrer un grand jour, nous préparons chaque séjour comme s'il était le premier.</p>
+        </div>
+        <figure class="split__media reveal">
+          <img src="assets/images/hotel-esprit.webp" width="1200" height="1500" loading="lazy"
+               alt="Terrasse en bois de l'hôtel ouverte sur la lagune, avec fauteuils en rotin">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== CHAMBRES ========== -->
+    <section class="section section--alt" id="chambres" aria-labelledby="chambres-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">Chambres &amp; suites</p>
+          <h2 class="section-title" id="chambres-title">Se réveiller face à l'eau</h2>
+          <p class="section-header__text">Chaque chambre ouvre sur la lagune ou sur l'océan. Linge en coton tissé, mobilier d'artisans ivoiriens, terrasse privée.</p>
+        </header>
+
+        <div class="room-grid">
+          <article class="room-card reveal">
+            <img class="room-card__image" src="assets/images/chambres/chambre-lagune.webp" width="800" height="600" loading="lazy"
+                 alt="Chambre Lagune avec grand lit et baie vitrée ouverte sur la lagune">
+            <div class="room-card__body">
+              <h3 class="room-card__title">Chambre Lagune</h3>
+              <ul class="room-card__features">
+                <li>2 personnes</li>
+                <li>32 m²</li>
+                <li>Vue lagune</li>
+              </ul>
+              <p class="room-card__price">À partir de <strong>120 000 FCFA</strong> / nuit</p>
+              <a class="btn btn--outline" href="https://wa.me/2250700000000" target="_blank" rel="noopener"
+                 data-whatsapp="room" data-room="Chambre Lagune">Réserver la Chambre Lagune</a>
+            </div>
+          </article>
+
+          <article class="room-card room-card--featured reveal">
+            <p class="room-card__badge">La plus demandée</p>
+            <img class="room-card__image" src="assets/images/chambres/suite-ocean.webp" width="800" height="600" loading="lazy"
+                 alt="Suite Océan avec salon, lit king size et terrasse face à l'océan">
+            <div class="room-card__body">
+              <h3 class="room-card__title">Suite Océan</h3>
+              <ul class="room-card__features">
+                <li>2 personnes</li>
+                <li>48 m²</li>
+                <li>Vue océan</li>
+              </ul>
+              <p class="room-card__price">À partir de <strong>185 000 FCFA</strong> / nuit</p>
+              <a class="btn btn--primary" href="https://wa.me/2250700000000" target="_blank" rel="noopener"
+                 data-whatsapp="room" data-room="Suite Océan">Réserver la Suite Océan</a>
+            </div>
+          </article>
+
+          <article class="room-card reveal">
+            <img class="room-card__image" src="assets/images/chambres/villa-famille.webp" width="800" height="600" loading="lazy"
+                 alt="Villa Famille avec deux chambres et piscine privée entourée de cocotiers">
+            <div class="room-card__body">
+              <h3 class="room-card__title">Villa Famille</h3>
+              <ul class="room-card__features">
+                <li>4 à 5 personnes</li>
+                <li>85 m²</li>
+                <li>Piscine privée</li>
+              </ul>
+              <p class="room-card__price">À partir de <strong>290 000 FCFA</strong> / nuit</p>
+              <a class="btn btn--outline" href="https://wa.me/2250700000000" target="_blank" rel="noopener"
+                 data-whatsapp="room" data-room="Villa Famille">Réserver la Villa Famille</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== RÉSERVATION ========== -->
+    <section class="section" id="reservation" aria-labelledby="reservation-title">
+      <div class="container container--narrow">
+        <header class="section-header section-header--center reveal">
+          <p class="eyebrow">Réservation</p>
+          <h2 class="section-title" id="reservation-title">Préparez votre séjour</h2>
+          <p class="section-header__text">Remplissez ces quelques champs : votre demande s'ouvre dans WhatsApp, prête à être envoyée. Nous vous répondons rapidement avec nos disponibilités.</p>
+        </header>
+
+        <form class="form reveal" action="https://wa.me/2250700000000" method="get" target="_blank" data-whatsapp-form="booking">
+          <div class="form__grid">
+            <div class="form__field form__field--full">
+              <label class="form__label" for="booking-room">Chambre</label>
+              <select class="form__control" id="booking-room" name="room" required>
+                <option value="">Choisir une chambre</option>
+                <option>Chambre Lagune</option>
+                <option>Suite Océan</option>
+                <option>Villa Famille</option>
+              </select>
+              <p class="form__error" id="booking-room-error" hidden></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="booking-arrival">Arrivée</label>
+              <input class="form__control" type="date" id="booking-arrival" name="arrival" required data-date-start>
+              <p class="form__error" id="booking-arrival-error" hidden></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="booking-departure">Départ</label>
+              <input class="form__control" type="date" id="booking-departure" name="departure" required data-date-end>
+              <p class="form__error" id="booking-departure-error" hidden></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="booking-guests">Nombre de personnes</label>
+              <input class="form__control" type="number" id="booking-guests" name="guests" min="1" max="10" value="2" required>
+              <p class="form__error" id="booking-guests-error" hidden></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="booking-name">Votre nom</label>
+              <input class="form__control" type="text" id="booking-name" name="name" autocomplete="name" required>
+              <p class="form__error" id="booking-name-error" hidden></p>
+            </div>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">Envoyer ma demande sur WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== EXPÉRIENCES ========== -->
+    <section class="section section--alt" id="experiences" aria-labelledby="experiences-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">Expériences</p>
+          <h2 class="section-title" id="experiences-title">Le temps d'une parenthèse</h2>
+        </header>
+
+        <div class="experience-grid">
+          <article class="experience-card reveal">
+            <img class="experience-card__image" src="assets/images/experiences/restaurant.webp" width="800" height="1000" loading="lazy"
+                 alt="Table dressée sous une paillote, poisson braisé et attiéké">
+            <h3 class="experience-card__title">La Table d'Anany</h3>
+            <p class="experience-card__text">Poisson du jour braisé, attiéké, alloco : la cuisine ivoirienne revisitée par notre chef, face à la lagune.</p>
+          </article>
+
+          <article class="experience-card reveal">
+            <img class="experience-card__image" src="assets/images/experiences/spa.webp" width="800" height="1000" loading="lazy"
+                 alt="Cabine de soin du spa avec huiles au beurre de karité">
+            <h3 class="experience-card__title">Le spa</h3>
+            <p class="experience-card__text">Massages au beurre de karité et soins aux plantes locales, dans des cabines ouvertes sur le jardin.</p>
+          </article>
+
+          <article class="experience-card reveal">
+            <img class="experience-card__image" src="assets/images/experiences/piscine.webp" width="800" height="1000" loading="lazy"
+                 alt="Piscine à débordement qui se prolonge visuellement dans l'océan">
+            <h3 class="experience-card__title">La piscine à débordement</h3>
+            <p class="experience-card__text">Une piscine qui se confond avec l'horizon, et des transats à l'ombre des cocotiers.</p>
+          </article>
+
+          <article class="experience-card reveal">
+            <img class="experience-card__image" src="assets/images/experiences/pirogue.webp" width="800" height="1000" loading="lazy"
+                 alt="Pirogue traditionnelle glissant sur la lagune au coucher du soleil">
+            <h3 class="experience-card__title">La lagune en pirogue</h3>
+            <p class="experience-card__text">Au coucher du soleil, une balade en pirogue jusqu'aux îles de la lagune Aby, avec un pêcheur du village.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ÉVÉNEMENTS ========== -->
+    <section class="section" id="evenements" aria-labelledby="evenements-title">
+      <div class="container split split--reverse">
+        <div class="split__text reveal">
+          <p class="eyebrow">Événements</p>
+          <h2 class="section-title" id="evenements-title">Célébrer les grands jours</h2>
+          <p class="lead">Mariages, anniversaires, séminaires : nos équipes organisent votre événement de la décoration au dernier verre.</p>
+          <ul class="facts">
+            <li class="facts__item"><span class="facts__value">200</span> invités en réception</li>
+            <li class="facts__item"><span class="facts__value">60</span> places en séminaire</li>
+            <li class="facts__item"><span class="facts__value">24</span> chambres pour vos invités</li>
+          </ul>
+        </div>
+        <figure class="split__media reveal">
+          <img src="assets/images/experiences/evenements.webp" width="1200" height="800" loading="lazy"
+               alt="Réception de mariage en plein air sur la plage, tables décorées et guirlandes lumineuses">
+        </figure>
+      </div>
+
+      <div class="container container--narrow">
+        <form class="form form--card reveal" action="https://wa.me/2250700000000" method="get" target="_blank" data-whatsapp-form="event">
+          <h3 class="form__title">Demander un devis</h3>
+          <div class="form__grid">
+            <div class="form__field">
+              <label class="form__label" for="event-type">Type d'événement</label>
+              <select class="form__control" id="event-type" name="type" required>
+                <option value="">Choisir</option>
+                <option>Mariage</option>
+                <option>Anniversaire</option>
+                <option>Séminaire d'entreprise</option>
+                <option>Autre célébration</option>
+              </select>
+              <p class="form__error" id="event-type-error" hidden></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="event-date">Date souhaitée</label>
+              <input class="form__control" type="date" id="event-date" name="date" required data-date-start>
+              <p class="form__error" id="event-date-error" hidden></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="event-guests">Nombre d'invités</label>
+              <input class="form__control" type="number" id="event-guests" name="guests" min="1" max="500" required>
+              <p class="form__error" id="event-guests-error" hidden></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="event-name">Votre nom</label>
+              <input class="form__control" type="text" id="event-name" name="name" autocomplete="name" required>
+              <p class="form__error" id="event-name-error" hidden></p>
+            </div>
+
+            <div class="form__field form__field--full">
+              <label class="form__label" for="event-message">Précisions <span class="form__optional">(facultatif)</span></label>
+              <textarea class="form__control" id="event-message" name="message" rows="4"></textarea>
+            </div>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">Envoyer ma demande de devis sur WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== GALERIE ========== -->
+    <section class="section section--alt" id="galerie" aria-labelledby="galerie-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="eyebrow">Galerie</p>
+          <h2 class="section-title" id="galerie-title">Anany en images</h2>
+        </header>
+
+        <ul class="gallery" data-gallery>
+          <li class="gallery__item"><a class="gallery__link" href="assets/images/galerie/galerie-01-grand.webp"><img src="assets/images/galerie/galerie-01.webp" width="600" height="450" loading="lazy" alt="Plage privée de l'hôtel au petit matin"></a></li>
+          <li class="gallery__item"><a class="gallery__link" href="assets/images/galerie/galerie-02-grand.webp"><img src="assets/images/galerie/galerie-02.webp" width="600" height="450" loading="lazy" alt="Ponton en bois sur la lagune"></a></li>
+          <li class="gallery__item"><a class="gallery__link" href="assets/images/galerie/galerie-03-grand.webp"><img src="assets/images/galerie/galerie-03.webp" width="600" height="450" loading="lazy" alt="Salon d'une suite décoré de tissus tissés à la main"></a></li>
+          <li class="gallery__item"><a class="gallery__link" href="assets/images/galerie/galerie-04-grand.webp"><img src="assets/images/galerie/galerie-04.webp" width="600" height="450" loading="lazy" alt="Cocktail de fruits frais au bar de la piscine"></a></li>
+          <li class="gallery__item"><a class="gallery__link" href="assets/images/galerie/galerie-05-grand.webp"><img src="assets/images/galerie/galerie-05.webp" width="600" height="450" loading="lazy" alt="Jardin tropical et allées éclairées le soir"></a></li>
+          <li class="gallery__item"><a class="gallery__link" href="assets/images/galerie/galerie-06-grand.webp"><img src="assets/images/galerie/galerie-06.webp" width="600" height="450" loading="lazy" alt="Coucher de soleil sur l'océan depuis la terrasse du restaurant"></a></li>
+          <li class="gallery__item"><a class="gallery__link" href="assets/images/galerie/galerie-07-grand.webp"><img src="assets/images/galerie/galerie-07.webp" width="600" height="450" loading="lazy" alt="Salle de bain en pierre avec douche à l'italienne"></a></li>
+          <li class="gallery__item"><a class="gallery__link" href="assets/images/galerie/galerie-08-grand.webp"><img src="assets/images/galerie/galerie-08.webp" width="600" height="450" loading="lazy" alt="Pirogues de pêcheurs amarrées au bord de la lagune"></a></li>
+        </ul>
+      </div>
+
+      <!-- Visionneuse : <dialog> natif, ouvert par le JS -->
+      <dialog class="lightbox" aria-label="Image agrandie" data-lightbox>
+        <button class="lightbox__close" type="button" aria-label="Fermer" data-lightbox-close>×</button>
+        <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Image précédente" data-lightbox-prev>‹</button>
+        <figure class="lightbox__figure">
+          <img class="lightbox__image" src="" alt="" data-lightbox-image>
+          <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>
+        </figure>
+        <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Image suivante" data-lightbox-next>›</button>
+      </dialog>
+    </section>
+
+    <!-- ========== AVIS ========== -->
+    <section class="section" id="avis" aria-labelledby="avis-title">
+      <div class="container">
+        <header class="section-header section-header--center reveal">
+          <p class="eyebrow">Ils sont venus</p>
+          <h2 class="section-title" id="avis-title">Ce que nos hôtes en disent</h2>
+        </header>
+
+        <div class="testimonial-grid">
+          <figure class="testimonial reveal">
+            <blockquote class="testimonial__quote">
+              <p>Nous sommes partis d'Abidjan le vendredi soir et, une heure et demie plus tard, nous avions l'impression d'être à l'autre bout du monde.</p>
+            </blockquote>
+            <figcaption class="testimonial__author"><cite>Aïcha</cite>, Cocody</figcaption>
+          </figure>
+
+          <figure class="testimonial reveal">
+            <blockquote class="testimonial__quote">
+              <p>La balade en pirogue au coucher du soleil restera le plus beau souvenir de nos vacances au pays.</p>
+            </blockquote>
+            <figcaption class="testimonial__author"><cite>Serge</cite>, Paris</figcaption>
+          </figure>
+
+          <figure class="testimonial reveal">
+            <blockquote class="testimonial__quote">
+              <p>Notre mariage a été organisé dans les moindres détails. Nos invités en parlent encore.</p>
+            </blockquote>
+            <figcaption class="testimonial__author"><cite>Mariam &amp; Koffi</cite>, Marcory</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ACCÈS ========== -->
+    <section class="section section--alt" id="acces" aria-labelledby="acces-title">
+      <div class="container split">
+        <div class="split__text reveal">
+          <p class="eyebrow">Accès</p>
+          <h2 class="section-title" id="acces-title">À 1 h 30 d'Abidjan</h2>
+          <p>Depuis Abidjan, prenez la route de Grand-Bassam puis suivez la direction d'Assinie-Mafia. L'hôtel se trouve en bord de lagune, à 5 minutes du village.</p>
+          <address class="contact">
+            <p class="contact__line"><strong>Anany Hotel</strong><br>Route d'Assinie-Mafia, Assinie, Côte d'Ivoire</p>
+            <p class="contact__line">Réception et réservations : tous les jours de 7 h à 22 h</p>
+          </address>
+          <div class="split__actions">
+            <a class="btn btn--primary" href="https://wa.me/2250700000000" target="_blank" rel="noopener" data-whatsapp="question">Nous écrire sur WhatsApp</a>
+            <a class="btn btn--outline" href="https://www.google.com/maps/search/?api=1&amp;query=Assinie-Mafia%2C%20C%C3%B4te%20d%27Ivoire" target="_blank" rel="noopener">Ouvrir l'itinéraire</a>
+          </div>
+        </div>
+        <div class="split__media access-card reveal">
+          <ul class="access-card__list">
+            <li class="access-card__item"><span class="access-card__value">1 h 30</span> depuis le Plateau</li>
+            <li class="access-card__item"><span class="access-card__value">1 h 15</span> depuis l'aéroport d'Abidjan</li>
+            <li class="access-card__item"><span class="access-card__value">5 min</span> du village d'Assinie</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <p class="logo logo--light">
+          <span class="logo__name">Anany</span>
+          <span class="logo__tagline">Hotel · Assinie</span>
+        </p>
+        <p class="site-footer__text">Un refuge balnéaire entre lagune et océan.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Réseaux sociaux" data-social-nav>
+        <ul class="site-footer__list">
+          <li><a class="site-footer__link" href="#" data-social="instagram">Instagram</a></li>
+          <li><a class="site-footer__link" href="#" data-social="facebook">Facebook</a></li>
+          <li><a class="site-footer__link" href="#" data-social="tiktok">TikTok</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__bottom">
+        <p>© <span data-year>2026</span> Anany Hotel. Tous droits réservés.</p>
+        <p class="site-footer__demo">Site de démonstration : Anany Hotel est un établissement fictif.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== BARRE DE RÉSERVATION MOBILE ========== -->
+  <div class="sticky-cta" data-sticky-cta>
+    <a class="btn btn--primary btn--block" href="https://wa.me/2250700000000" target="_blank" rel="noopener" data-whatsapp="booking" tabindex="-1">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/></svg>
+      Réserver sur WhatsApp
+    </a>
+  </div>
+
+</body>
+</html>

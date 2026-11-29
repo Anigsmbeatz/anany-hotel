@@ -1,0 +1,59 @@
+/* ==========================================================================
+   UTILITIES — petites classes à usage unique, chargées en dernier.
+   C'est le seul fichier où !important est autorisé.
+   ========================================================================== */
+
+/* Texte lu par les lecteurs d'écran, invisible à l'écran.
+   Ne jamais utiliser display: none pour ça : il cache aussi aux lecteurs d'écran. */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Apparition au défilement.
+   Les éléments ne sont masqués QUE si le JS fonctionne (classe .js sur <html>) :
+   sans JS, tout reste visible. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Bloque le défilement de la page (menu mobile ouvert) */
+.no-scroll {
+  overflow: hidden !important;
+}
+
+/* Mouvement réduit : on coupe animations et défilement fluide */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
