@@ -7,7 +7,7 @@ export const config = {
   hotelName: 'Anany Hotel',
 
   // Format international : indicatif pays + numéro, sans "+", espaces ni tirets.
-  // NUMÉRO FICTIF À REMPLACER. Pense aussi à remplacer l'ancien numéro dans
+  // NUMÉRO DE DÉMONSTRATION. Pour un client, remplacer aussi l'ancien numéro dans
   // index.html (Ctrl + Maj + H dans VS Code) : les liens y servent de secours sans JS.
   whatsappNumber: '2250172085678',
 
