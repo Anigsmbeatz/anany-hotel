@@ -62,7 +62,8 @@
   outline-color: var(--color-text-inverse);
 }
 
-/* Dégradé sombre : garantit la lisibilité du texte, quelle que soit la photo */
+/* Dégradé sombre : garantit la lisibilité du texte, quelle que soit la photo.
+   Mobile d'abord : le texte occupe toute la largeur, on assombrit donc depuis le bas. */
 .hero__media::after {
   content: "";
   position: absolute;
@@ -70,10 +71,22 @@
   background:
     /* Voile en haut : lisibilité du logo et du menu */
     linear-gradient(to bottom, rgb(28 25 23 / 0.7) 0%, rgb(28 25 23 / 0.35) 9%, rgb(28 25 23 / 0) 20%),
+    /* Voile en bas, derrière tout le bloc de texte */
+    linear-gradient(to top, rgb(28 25 23 / 0.8) 0%, rgb(28 25 23 / 0.65) 45%, rgb(28 25 23 / 0.55) 55%, rgb(28 25 23 / 0) 75%);
+}
+
+/* Ordinateur : le texte est à gauche, on assombrit surtout la gauche
+   pour garder la droite de l'image lumineuse. */
+@media (min-width: 48em) {
+  .hero__media::after {
+    background:
+    /* Voile en haut : lisibilité du logo et du menu */
+    linear-gradient(to bottom, rgb(28 25 23 / 0.7) 0%, rgb(28 25 23 / 0.35) 9%, rgb(28 25 23 / 0) 20%),
     /* Voile à gauche, derrière le texte : la droite de l'image reste lumineuse */
-    linear-gradient(to right, rgb(28 25 23 / 0.6) 0%, rgb(28 25 23 / 0.45) 45%, rgb(28 25 23 / 0) 80%),
+    linear-gradient(to right, rgb(28 25 23 / 0.7) 0%, rgb(28 25 23 / 0.55) 40%, rgb(28 25 23 / 0) 80%),
     /* Voile en bas, derrière les boutons */
     linear-gradient(to top, rgb(28 25 23 / 0.5) 0%, rgb(28 25 23 / 0) 45%);
+  }
 }
 
 .hero__content {
