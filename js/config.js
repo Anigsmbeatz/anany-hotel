@@ -41,7 +41,7 @@ export const config = {
   // Vidéo du hero : ordinateur uniquement, chargée après la page.
   // Laisser src vide ('') pour n'afficher que la photo.
   heroVideo: {
-    src: 'assets/video/hero-loop.mp4', // 16 s en boucle, 2,8 Mo, sans son
+    src: 'assets/video/hero-loop.mp4', // 7,5 s en boucle, moins de 3 Mo, sans son
     minWidth: '64em',        // en dessous, pas de vidéo (mobile, tablette)
   },
 };

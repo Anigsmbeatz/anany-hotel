@@ -67,13 +67,13 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgb(28 25 23 / 0.8) 0%,
-    rgb(28 25 23 / 0.4) 45%,
-    rgb(28 25 23 / 0.15) 75%,
-    rgb(28 25 23 / 0.55) 100%   /* plus sombre en haut : lisibilité du logo et du menu */
-  );
+  background:
+    /* Voile en haut : lisibilité du logo et du menu */
+    linear-gradient(to bottom, rgb(28 25 23 / 0.7) 0%, rgb(28 25 23 / 0.35) 9%, rgb(28 25 23 / 0) 20%),
+    /* Voile à gauche, derrière le texte : la droite de l'image reste lumineuse */
+    linear-gradient(to right, rgb(28 25 23 / 0.6) 0%, rgb(28 25 23 / 0.45) 45%, rgb(28 25 23 / 0) 80%),
+    /* Voile en bas, derrière les boutons */
+    linear-gradient(to top, rgb(28 25 23 / 0.5) 0%, rgb(28 25 23 / 0) 45%);
 }
 
 .hero__content {
