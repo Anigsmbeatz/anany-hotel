@@ -9,7 +9,7 @@ export const config = {
   // Format international : indicatif pays + numéro, sans "+", espaces ni tirets.
   // NUMÉRO FICTIF À REMPLACER. Pense aussi à remplacer l'ancien numéro dans
   // index.html (Ctrl + Maj + H dans VS Code) : les liens y servent de secours sans JS.
-  whatsappNumber: '2250700000000',
+  whatsappNumber: '2250172085678',
 
   // Messages pré-remplis des boutons (attribut data-whatsapp dans le HTML).
   // {room} est remplacé par la valeur de data-room.
