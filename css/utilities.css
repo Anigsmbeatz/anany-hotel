@@ -33,6 +33,12 @@
   transform: none;
 }
 
+/* Empêche un mot composé de se couper en fin de ligne (ex. « week-end »).
+   Plus sûr que le trait d'union insécable, absent de certaines polices. */
+.nowrap {
+  white-space: nowrap;
+}
+
 /* Bloque le défilement de la page (menu mobile ouvert) */
 .no-scroll {
   overflow: hidden !important;

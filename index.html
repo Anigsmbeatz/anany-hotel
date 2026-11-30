@@ -12,13 +12,19 @@
   <meta name="robots" content="noindex, nofollow">
 
   <!-- Aperçu de lien (WhatsApp, Facebook, LinkedIn).
-       og:image et og:url doivent être des URL complètes : à compléter une fois le site en ligne. -->
+       og:image et og:url doivent être des URL complètes (un chemin relatif ne marche pas).
+       Pour un client : remplacer par l'adresse de son site. -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Anany Hotel">
   <meta property="og:title" content="Anany Hotel — Hôtel balnéaire de luxe à Assinie">
   <meta property="og:description" content="Entre lagune et océan, votre week-end commence ici. Réservez sur WhatsApp.">
-  <meta property="og:image" content="assets/images/og-image.jpg">
-  <meta property="og:url" content="">
+  <meta property="og:url" content="https://anigsmbeatz.github.io/anany-hotel/">
+  <meta property="og:image" content="https://anigsmbeatz.github.io/anany-hotel/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anany Hotel : cocoteraie et océan à Assinie">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Favicons -->
   <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
@@ -96,7 +102,7 @@
 
       <div class="hero__content container">
         <p class="eyebrow eyebrow--light">Anany Hotel — Assinie</p>
-        <h1 class="hero__title" id="hero-title">Votre week&#8209;end commence ici</h1>
+        <h1 class="hero__title" id="hero-title">Votre <span class="nowrap">week-end</span> commence ici</h1>
         <p class="hero__text">À 1 h 30 d'Abidjan, un refuge entre lagune et océan.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="https://wa.me/2250172085678" target="_blank" rel="noopener" data-whatsapp="booking">
